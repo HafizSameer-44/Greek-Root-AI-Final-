@@ -147,10 +147,10 @@ export default function ServicesPage() {
 
                 <div className="mt-7 border-t border-neutral-100 pt-5">
                   <Link
-                    href="/contact"
+                    href="/request-review"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 transition-colors hover:text-emerald-700"
                   >
-                    Discuss Service
+                    Request a Review
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -184,10 +184,10 @@ export default function ServicesPage() {
             </div>
 
             <Link
-              href="/contact"
+              href="/request-review"
               className="group inline-flex shrink-0 items-center justify-center gap-3 bg-white px-7 py-4 text-sm font-semibold text-neutral-950 transition hover:bg-emerald-50"
             >
-              Get Started
+              Request a Review
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
