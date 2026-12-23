@@ -1,127 +1,94 @@
-import React from 'react';
-import { Metadata } from 'next';
+"use client";
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Greek Root AI',
-  description: 'Privacy Policy and data protection framework for Greek Root AI.',
-};
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, ShieldCheck, Mail } from "lucide-react";
 
-export default function PrivacyPolicy() {
+const sections = [
+  {
+    number: "01",
+    title: "Information We Collect",
+    body: "When you request a review or contact Greek Root AI, we collect business contact details such as your name, work email, organization name, healthcare segment, EHR environment, and workflow notes. We do not ask for public website visitors to submit live patient medical records or protected health information (PHI) through general marketing forms.",
+  },
+  {
+    number: "02",
+    title: "How We Use Submitted Data",
+    body: "Submitted details are routed to contact@greekroot.org to scope automation workflows, respond to inquiries, coordinate technical pilots, and maintain security and abuse-prevention logs.",
+  },
+  {
+    number: "03",
+    title: "Subprocessors & Delivery",
+    body: "We rely on infrastructure and form/email delivery providers solely to transmit and store operational messages. We do not sell, rent, or trade contact lists or client workflow descriptions to third-party data brokers.",
+  },
+  {
+    number: "04",
+    title: "Retention, Access & Deletion",
+    body: "Inquiry records are retained only as long as necessary for scoping, active engagements, or legal compliance. You may request access, correction, or deletion of your inquiry details by emailing contact@greekroot.org.",
+  },
+];
+
+export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 py-16 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-4xl mx-auto space-y-12">
-        
-        {/* Header Section */}
-        <div className="border-b border-slate-200 pb-8">
-          <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
-            <span>Greek Root AI Privacy Framework</span>
+    <main className="min-h-screen bg-white text-neutral-950">
+      <section className="relative overflow-hidden border-b border-neutral-200">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_65%_at_50%_40%,rgba(16,185,129,0.10),transparent_70%)]"
+        />
+        <div className="relative mx-auto max-w-4xl px-4 pb-16 pt-28 text-center sm:px-6 sm:pt-32">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+          >
+            <span className="inline-flex items-center gap-2 rounded-[2px] border border-emerald-200/80 bg-emerald-50/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
+              Legal · Privacy Policy
+            </span>
+            <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
+              Privacy <span className="text-emerald-700">Policy.</span>
+            </h1>
+            <p className="mt-5 text-sm text-neutral-500">
+              Effective Date: December 2026 · Greek Root AI
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl space-y-6 px-4 sm:px-6">
+          {sections.map((section) => (
+            <article
+              key={section.number}
+              className="rounded-[2px] border border-neutral-200 bg-white p-6 sm:p-8"
+            >
+              <p className="font-mono text-xs font-semibold text-emerald-700">
+                {section.number}
+              </p>
+              <h2 className="mt-2 text-xl font-semibold tracking-tight text-neutral-950">
+                {section.title}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-neutral-600 sm:text-base">
+                {section.body}
+              </p>
+            </article>
+          ))}
+
+          <div className="flex flex-col items-start justify-between gap-4 rounded-[2px] border border-neutral-200 bg-neutral-50/70 p-6 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2.5 text-sm text-neutral-700">
+              <Mail className="h-4 w-4 text-emerald-700" />
+              <span>Privacy inquiries: contact@greekroot.org</span>
+            </div>
+            <Link
+              href="/request-review"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
+            >
+              <span>Request a Review</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-            Privacy Policy
-          </h1>
-          <p className="mt-3 text-slate-600 text-sm">
-            Last Updated: November 9, 2026 &bull; Version 1.8
-          </p>
         </div>
-
-        {/* Content Sections */}
-        <div className="space-y-12">
-          
-          {/* Section 1 */}
-          <section className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-            <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">
-              Gnosis (Γνῶσις)
-            </span>
-            <h2 className="text-2xl font-bold text-slate-900 mt-1 mb-4">
-              1. Information We Collect
-            </h2>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              In alignment with <strong>Gnosis</strong> (the Greek concept of knowledge and sensory discovery), 
-              we only process data essential to delivering optimal AI services:
-            </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600">
-              <li><strong>Prompts &amp; Inputs:</strong> Text, code, files, or imagery you submit to our AI interfaces.</li>
-              <li><strong>Account Identifiers:</strong> Name, email address, billing information, and authentication credentials.</li>
-              <li><strong>Telemetry &amp; Usage Data:</strong> IP addresses, browser types, API latency, and interaction logs.</li>
-            </ul>
-          </section>
-
-          {/* Section 2 */}
-          <section className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-            <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">
-              Kryptos (Κρυπτός)
-            </span>
-            <h2 className="text-2xl font-bold text-slate-900 mt-1 mb-4">
-              2. Data Security &amp; Encryption
-            </h2>
-            <p className="text-slate-600 leading-relaxed">
-              Rooted in <strong>Kryptos</strong> (<em>hidden or concealed</em>), all data transmitted between your device 
-              and our neural servers is protected using enterprise-grade TLS 1.3 encryption. Data at rest is stored using 
-              AES-256 encryption standards. We restrict backend access using strict zero-trust access controls.
-            </p>
-          </section>
-
-          {/* Section 3 */}
-          <section className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-            <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">
-              Eidos (Εἶδος)
-            </span>
-            <h2 className="text-2xl font-bold text-slate-900 mt-1 mb-4">
-              3. Model Training &amp; Data Isolation
-            </h2>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              We honor the integrity of your intellectual output (<em>Eidos &mdash; shape and form</em>):
-            </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600">
-              <li><strong>Zero Default Training:</strong> Enterprise and API user prompts are <strong>never</strong> used to train or fine-tune our foundation models without explicit opt-in consent.</li>
-              <li><strong>Prompt Isolation:</strong> Inputs are isolated in temporary memory buffers and purged according to your workspace retention policies.</li>
-            </ul>
-          </section>
-
-          {/* Section 4 */}
-          <section className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-            <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">
-              Koinonia (Κοινωνία)
-            </span>
-            <h2 className="text-2xl font-bold text-slate-900 mt-1 mb-4">
-              4. Third-Party Sharing &amp; Disclosure
-            </h2>
-            <p className="text-slate-600 leading-relaxed">
-              We do not sell, rent, or trade your personal data. We only share data with essential infrastructure providers 
-              (such as cloud hosts and payment processors) under strict data processing agreements (DPAs), or when legally 
-              compelled by valid court orders.
-            </p>
-          </section>
-
-          {/* Section 5 */}
-          <section className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-            <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">
-              Autonomia (Αὐτονομία)
-            </span>
-            <h2 className="text-2xl font-bold text-slate-900 mt-1 mb-4">
-              5. Your Rights &amp; Data Control
-            </h2>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              You retain full self-governance (<strong>Autonomia</strong>) over your personal data:
-            </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600">
-              <li><strong>Access &amp; Export:</strong> Request a complete archive of your stored data and conversation histories.</li>
-              <li><strong>Right to Erasure:</strong> Delete your account and purge all associated prompts from our active databases.</li>
-              <li><strong>Opt-Out Options:</strong> Control data analytics and telemetry sharing via your account settings.</li>
-            </ul>
-          </section>
-
-        </div>
-
-        {/* Footer Contact */}
-        <div className="mt-16 pt-8 border-t border-slate-200 text-sm text-slate-600">
-          Data protection inquiries or privacy rights requests:{' '}
-          <a href="mailto:contact@greekroot.org" className="text-emerald-600 underline font-semibold hover:text-emerald-700">
-            contact@greekroot.org
-          </a>
-        </div>
-
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

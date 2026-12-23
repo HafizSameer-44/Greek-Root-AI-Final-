@@ -1,193 +1,245 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import Image from "next/image"
-import { Target, Eye, Sparkles, ArrowRight, CalendarDays, ShieldCheck, Cpu, Zap, Award } from "lucide-react"
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ShieldCheck,
+  Workflow,
+  Users,
+  Check,
+  Mail,
+} from "lucide-react";
 
-const coreValues = [
+const operatingPrinciples = [
   {
-    icon: Zap,
-    title: "Speed to Execution",
-    description: "Under the leadership of Hafiz Sameer, we build and deploy robust AI solutions rapidly without compromising quality."
+    number: "01",
+    icon: Workflow,
+    title: "Built Around Existing Workflows",
+    description:
+      "We do not force clinics or hospitals into a rip-and-replace overhaul. We automate intake packets, prior-auth checklists, and routing around how teams already operate.",
   },
   {
+    number: "02",
     icon: ShieldCheck,
-    title: "Production-Grade Reliability",
-    description: "Every automated pipeline, AI agent, and web architecture we build is rigorously tested for secure, long-term scalability."
+    title: "Human-in-the-Loop Accountability",
+    description:
+      "AI prepares the structured data and flags exceptions, while clinical, billing, and authorization specialists keep sign-off and clear audit trails.",
   },
   {
-    icon: Cpu,
-    title: "Tailored AI Systems",
-    description: "We don't do generic templates. Every solution is custom-engineered specifically for your unique business workflows."
-  }
-]
+    number: "03",
+    icon: Users,
+    title: "Direct Engineering Partnership",
+    description:
+      "Founded in 2026, Greek Root AI works directly with healthcare operators to scope real bottlenecks, ship in stages, and keep ownership transparent.",
+  },
+];
+
+const commitments = [
+  "No fabricated case studies, inflated metrics, or fake provider endorsements",
+  "Clear escalation queues for payer exceptions, missing records, and appeals",
+  "Phased rollouts starting with one high-friction queue before broader adoption",
+  "Direct technical coordination via contact@greekroot.org",
+];
 
 export default function AboutPage() {
-  const CALENDLY_URL = "https://calendly.com/hafizsameer220/30min"
-
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-b from-neutral-50 via-[#f4fbf7] to-neutral-50 pt-28 pb-24 text-neutral-900">
-      
-      {/* Professional Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[350px] sm:h-[500px] w-[320px] sm:w-[800px] rounded-full bg-[#a7f3c0]/25 blur-[120px] sm:blur-[140px] pointer-events-none" />
+    <main className="min-h-screen bg-white text-neutral-950">
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-neutral-200">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_65%_at_50%_40%,rgba(16,185,129,0.10),transparent_70%)]"
+        />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        {/* Page Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-[#effcf3] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#18864b] border border-[#a7f3c0]/40">
-            About Greek Root AI
-          </span>
-          <h1 className="mt-4 text-balance text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl">
-            Pioneering the future of <span className="text-[#18864b]">Autonomous Business</span>
-          </h1>
-          <p className="mt-4 text-pretty text-sm sm:text-base lg:text-lg text-neutral-600 px-2 sm:px-0">
-            Founded in 2026 by AI Systems Architect Hafiz Sameer, Greek Root AI is a premier software and automation agency engineered to bridge the gap between advanced artificial intelligence and growing enterprises.
-          </p>
-        </div>
-
-        {/* Founder & Story Section */}
-        <div className="mt-16 mx-auto max-w-4xl">
-          <div className="rounded-[24px] sm:rounded-[32px] border border-neutral-200/90 bg-white/80 p-8 sm:p-12 shadow-xl backdrop-blur-xl">
-            
-            <div className="flex flex-col md:flex-row items-center gap-8 mb-10 pb-10 border-b border-neutral-100">
-              <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full border-2 border-[#18864b]/30 p-1 bg-gradient-to-tr from-[#a7f3c0]/40 to-transparent shadow-md">
-                <Image
-                  src="/hafiz-sameer.jpg"
-                  alt="Hafiz Sameer - Founder & CEO"
-                  width={128}
-                  height={128}
-                  className="h-full w-full rounded-full object-cover"
-                />
-              </div>
-              <div className="text-center md:text-left">
-                <span className="inline-block rounded-full bg-[#effcf3] px-3 py-1 text-xs font-semibold text-[#18864b] mb-2">
-                  Founder & CEO
-                </span>
-                <h3 className="text-2xl font-bold text-neutral-950">Hafiz Sameer</h3>
-                <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  As an AI Systems Architect and full-stack developer, Hafiz Sameer established Greek Root AI with a singular vision: to empower businesses globally with autonomous multi-agent workflows, lightning-fast web apps, and intelligent automation that drive measurable ROI.
-                </p>
-              </div>
-            </div>
-
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950">
-              Our Vision & Mission
-            </h2>
-            <p className="mt-4 text-neutral-600 leading-relaxed text-sm sm:text-base">
-              We observed that while artificial intelligence was advancing at a staggering pace, most businesses were left dealing with tedious manual workflows, disconnected tools, and rigid legacy software. Greek Root AI was built in 2026 to change that.
-            </p>
-            <p className="mt-4 text-neutral-600 leading-relaxed text-sm sm:text-base">
-              We integrate enterprise-grade AI chatbots, automated lead pipelines, and autonomous agents directly into your existing ecosystem—turning complex operations into seamless, self-running systems.
-            </p>
-
-            {/* Mission, Vision, Approach Grid */}
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-              <div className="rounded-2xl bg-[#effcf3]/60 border border-[#a7f3c0]/50 p-6 text-center sm:text-left">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#18864b] text-white mb-4 mx-auto sm:mx-0 shadow-sm">
-                  <Target className="h-5 w-5" />
-                </div>
-                <h4 className="font-semibold text-neutral-950 text-base">Our Mission</h4>
-                <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  To make high-performance AI automation accessible and effortless for ambitious companies worldwide.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-[#effcf3]/60 border border-[#a7f3c0]/50 p-6 text-center sm:text-left">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#18864b] text-white mb-4 mx-auto sm:mx-0 shadow-sm">
-                  <Eye className="h-5 w-5" />
-                </div>
-                <h4 className="font-semibold text-neutral-950 text-base">Our Vision</h4>
-                <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  A business landscape where manual operations are obsolete and teams operate entirely at strategic peak capacity.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-[#effcf3]/60 border border-[#a7f3c0]/50 p-6 text-center sm:text-left">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#18864b] text-white mb-4 mx-auto sm:mx-0 shadow-sm">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <h4 className="font-semibold text-neutral-950 text-base">Our Approach</h4>
-                <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  We audit deeply, architect custom solutions, and ship production-ready systems engineered for immediate growth.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* Core Values Section */}
-        <div className="mt-20 mx-auto max-w-5xl">
-          <div className="text-center">
-            <span className="inline-block rounded-full bg-[#effcf3] px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#18864b] border border-[#a7f3c0]/40">
-              Why Greek Root AI
+        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-28 text-center sm:px-6 sm:pb-24 sm:pt-32 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="mx-auto max-w-4xl"
+          >
+            <span className="inline-flex items-center gap-2 rounded-[2px] border border-emerald-200/80 bg-emerald-50/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              About Greek Root AI
             </span>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
-              Engineered on principles that drive results
-            </h2>
+
+            <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+              Practical Automation for{" "}
+              <span className="text-emerald-700">Clinical Back Offices.</span>
+            </h1>
+
+            <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-neutral-600 sm:text-lg">
+              Founded in 2026, Greek Root AI builds custom workflow automation
+              for clinics, hospitals, and specialty practices—reducing manual
+              intake, prior authorization delays, and revenue cycle rework.
+            </p>
+
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/request-review"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-neutral-950 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 sm:w-auto"
+              >
+                <span>Request a Review</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+
+              <Link
+                href="/how-it-works"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-neutral-300 bg-white px-7 py-3.5 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-950 sm:w-auto"
+              >
+                <span>How It Works</span>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* PRINCIPLES */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 flex items-end justify-between gap-4 border-b border-neutral-200 pb-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
+                Operating Philosophy
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+                How We Approach Healthcare Automation
+              </h2>
+            </div>
+
+            <span className="hidden text-sm text-neutral-400 sm:block">
+              Est. 2026
+            </span>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {coreValues.map((val) => {
-              const ValueIcon = val.icon
+          <div className="grid divide-y divide-neutral-200 border border-neutral-200 bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            {operatingPrinciples.map((item, index) => {
+              const Icon = item.icon;
               return (
-                <div 
-                  key={val.title}
-                  className="rounded-[24px] border border-neutral-200/90 bg-white/80 p-6 sm:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)] backdrop-blur-xl transition-all duration-300 hover:border-[#218c50]/50 hover:shadow-[0_20px_40px_rgba(33,140,80,0.08)] flex flex-col justify-between"
+                <motion.article
+                  key={item.number}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.06 + index * 0.06,
+                    ease: "easeOut",
+                  }}
+                  className="group relative flex flex-col justify-between p-7 transition-colors duration-200 hover:bg-neutral-50/70 sm:p-8"
                 >
+                  <div className="absolute left-0 top-0 h-[2px] w-0 bg-emerald-600 transition-all duration-300 group-hover:w-full" />
+
                   <div>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#effcf3] border border-[#a7f3c0]/60 text-[#18864b] mb-5">
-                      <ValueIcon className="h-6 w-6" />
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-xs font-semibold tracking-wider text-emerald-700">
+                        {item.number}
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-neutral-200 bg-neutral-50 text-neutral-800 transition-colors group-hover:border-emerald-200 group-hover:bg-emerald-50 group-hover:text-emerald-700">
+                        <Icon className="h-5 w-5" />
+                      </span>
                     </div>
-                    <h3 className="text-lg font-bold tracking-tight text-neutral-950">
-                      {val.title}
+
+                    <h3 className="mt-6 text-lg font-semibold tracking-tight text-neutral-950">
+                      {item.title}
                     </h3>
-                    <p className="mt-3 text-xs sm:text-sm leading-relaxed text-neutral-600">
-                      {val.description}
+                    <p className="mt-3 text-sm leading-7 text-neutral-600">
+                      {item.description}
                     </p>
                   </div>
-                </div>
-              )
+
+                  <div className="mt-7 border-t border-neutral-100 pt-5">
+                    <Link
+                      href="/services"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 transition-colors hover:text-emerald-700"
+                    >
+                      View Services
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </motion.article>
+              );
             })}
           </div>
         </div>
+      </section>
 
-        {/* Bottom Call to Action Banner */}
-        <div className="mt-20 mx-auto max-w-4xl">
-          <div className="rounded-[24px] sm:rounded-[32px] border border-neutral-200/95 bg-white/80 p-8 sm:p-12 shadow-xl backdrop-blur-2xl text-center relative overflow-hidden">
-            
-            <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#a7f3c0]/20 blur-3xl pointer-events-none" />
-
-            <span className="inline-block rounded-full bg-[#effcf3] px-3.5 py-1 text-xs font-semibold text-[#18864b] border border-[#a7f3c0]/40">
-              Let&apos;s Build Together
-            </span>
-            
-            <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950">
-              Ready to scale your business with custom AI?
-            </h2>
-            
-            <p className="mt-3 text-sm sm:text-base text-neutral-600 max-w-xl mx-auto">
-              Book a direct discovery call with Hafiz Sameer and our engineering team. Let&apos;s map out your automation roadmap.
+      {/* COMMITMENTS & DIRECT CONTACT */}
+      <section className="border-y border-neutral-200 bg-neutral-50/70 py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
+              Operational Standards
             </p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl">
+              Clear ownership, zero inflated claims.
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-neutral-600">
+              Every engagement starts with your real queues, payer rules, and
+              staff handoffs—not generic templates or unverified metrics.
+            </p>
+            <a
+              href="mailto:contact@greekroot.org"
+              className="mt-6 inline-flex items-center gap-2 rounded-[2px] border border-neutral-300 bg-white px-4 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-950"
+            >
+              <Mail className="h-4 w-4 text-emerald-700" />
+              <span>contact@greekroot.org</span>
+            </a>
+          </div>
 
-            <div className="mt-8 flex justify-center">
-              <Link
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-neutral-800 hover:shadow-[0_5px_20px_rgba(0,0,0,0.2)]"
-              >
-                <CalendarDays className="h-4 w-4 shrink-0" />
-                <span>Book a Free Discovery Call</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-
+          <div className="rounded-[2px] border border-neutral-200 bg-white p-6 sm:p-8 lg:col-span-7">
+            <ul className="space-y-4">
+              {commitments.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-neutral-800"
+                >
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-emerald-200 bg-emerald-50 text-emerald-700">
+                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+      </section>
 
-      </div>
-    </div>
-  )
+      {/* BOTTOM CTA */}
+      <section className="px-4 py-20 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2px] border border-neutral-800 bg-gradient-to-br from-neutral-950 via-neutral-900 to-emerald-950 px-7 py-14 sm:px-14 sm:py-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_80%_at_85%_50%,rgba(16,185,129,0.20),transparent_70%)]"
+          />
+
+          <div className="relative z-10 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
+                Direct Scope Review
+              </span>
+
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Ready to review your clinic or hospital workflows?
+              </h2>
+
+              <p className="mt-4 text-sm leading-7 text-neutral-400">
+                Share where intake, authorizations, or appeals slow your team
+                down and we will outline a practical rollout.
+              </p>
+            </div>
+
+            <Link
+              href="/request-review"
+              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-[2px] bg-white px-7 py-4 text-sm font-semibold text-neutral-950 transition hover:bg-emerald-50"
+            >
+              Request a Review
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }

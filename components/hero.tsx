@@ -2,249 +2,158 @@
 
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { CalendarCheck, ArrowRight } from "lucide-react"
-import type { IconType } from "react-icons"
-import {
-  SiGooglesheets,
-  SiGmail,
-  SiNotion,
-  SiHubspot,
-  SiWhatsapp,
-  SiStripe,
-  SiGooglecalendar,
-} from "react-icons/si"
+import { ArrowRight, FileText, CheckCircle2, Sparkles } from "lucide-react"
 
-// TODO: apna WhatsApp number country code ke saath daalo (bina + ya spaces ke)
-const WHATSAPP_NUMBER = "+923252655079"
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hi Greek Root AI team, I'd like to know more about your AI solutions."
-)
-
-// Navbar ke neeche se icons shuru hon. Navbar ooncha ho to is number ko badha do.
-const NAV_SAFE_TOP = 112
-
-type ToolIcon = {
-  icon: IconType
-  color: string
-  x: number // px offset of the icon centre from the horizontal centre of the page
-  top?: string
-  bottom?: string
-  size: number
-  delay: number
-  duration: number
-}
-
-// 7 icons, scattered freely. None sits behind the text and none goes under the navbar.
-const tools: ToolIcon[] = [
-  { icon: SiGooglesheets, color: "#0F9D58", x: -330, top: `${NAV_SAFE_TOP}px`, size: 48, delay: 0.0, duration: 6.5 },
-  { icon: SiHubspot, color: "#FF7A59", x: 300, top: `${NAV_SAFE_TOP - 4}px`, size: 46, delay: 0.5, duration: 7.2 },
-  { icon: SiNotion, color: "#111111", x: -520, top: "calc(50% - 150px)", size: 46, delay: 1.0, duration: 6.8 },
-  { icon: SiStripe, color: "#635BFF", x: 565, top: "calc(50% - 70px)", size: 48, delay: 1.5, duration: 7.4 },
-  { icon: SiGmail, color: "#EA4335", x: -450, top: "calc(50% + 95px)", size: 48, delay: 2.0, duration: 7.0 },
-  { icon: SiWhatsapp, color: "#25D366", x: 470, top: "calc(50% + 150px)", size: 46, delay: 2.5, duration: 7.6 },
-  { icon: SiGooglecalendar, color: "#4285F4", x: 230, bottom: "36px", size: 46, delay: 3.0, duration: 6.6 },
+const docs = [
+  { name: "Prior_Auth_Request.pdf", meta: "Payer Review" },
+  { name: "Patient_Intake_Form.pdf", meta: "Front Desk" },
+  { name: "Insurance_Claim_204.pdf", meta: "Billing Queue" },
 ]
-
-// Light green grid cells (64px boxes) that gently pulse, only at the sides.
-// k = column offset from the centre of the page, j = row from the top of the section.
-const GRID = 64
-const cells = [
-  { k: -8, j: 1, delay: 0.0, duration: 6 },
-  { k: -9, j: 6, delay: 1.5, duration: 7 },
-  { k: -8, j: 9, delay: 3.0, duration: 6.5 },
-  { k: 8, j: 4, delay: 0.8, duration: 7 },
-  { k: 9, j: 7, delay: 2.2, duration: 6 },
-  { k: 8, j: 10, delay: 3.6, duration: 7.5 },
-]
-
-function ToolTile({ tool, index }: { tool: ToolIcon; index: number }) {
-  const Icon = tool.icon
-  return (
-    <div
-      className="absolute"
-      style={{
-        left: `calc(50% + ${tool.x - tool.size / 2}px)`,
-        top: tool.top,
-        bottom: tool.bottom,
-      }}
-    >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-      >
-        <motion.div
-          animate={{ y: [0, -8, 0], rotate: [0, 4, 0, -4, 0] }}
-          transition={{ duration: tool.duration, repeat: Infinity, delay: tool.delay, ease: "easeInOut" }}
-          className="relative flex items-center justify-center rounded-2xl border border-gray-200/80 bg-white shadow-[0_10px_32px_rgba(0,0,0,0.08)]"
-          style={{ width: tool.size, height: tool.size }}
-        >
-          {/* Pulsing brand-colour glow behind the tile */}
-          <motion.span
-            aria-hidden
-            className="absolute inset-0 -z-10 rounded-2xl blur-xl"
-            style={{ backgroundColor: tool.color }}
-            animate={{ opacity: [0.1, 0.28, 0.1], scale: [1, 1.25, 1] }}
-            transition={{ duration: 4 + index * 0.3, repeat: Infinity, ease: "easeInOut", delay: tool.delay }}
-          />
-          <Icon style={{ color: tool.color }} size={tool.size * 0.5} />
-        </motion.div>
-      </motion.div>
-    </div>
-  )
-}
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-white pt-32 pb-24 sm:pt-36 sm:pb-28 md:flex md:min-h-[min(100svh,800px)] md:items-center">
-      {/* ===== Background layers ===== */}
-
-      {/* Soft green gradient on white: light from the top, fading to white */}
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-white pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-[72px] lg:pb-12">
+      {/* Subtle ambient depth */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_55%_at_50%_0%,rgba(134,232,163,0.22),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_55%_at_72%_50%,rgba(16,185,129,0.10),transparent_72%)]"
       />
-
-      {/* Soft animated glows */}
-      <motion.div
-        aria-hidden
-        className="absolute left-1/2 top-0 -z-10 h-[480px] w-[480px] -translate-x-[95%] rounded-full bg-[#86E8A3]/20 blur-[120px]"
-        animate={{ x: [0, 50, 0], y: [0, 30, 0], scale: [1, 1.1, 1] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden
-        className="absolute right-1/2 top-16 -z-10 h-[440px] w-[440px] translate-x-[110%] rounded-full bg-emerald-200/25 blur-[120px]"
-        animate={{ x: [0, -44, 0], y: [0, 34, 0], scale: [1, 1.12, 1] }}
-        transition={{ duration: 17, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-      />
-
-      {/* Very faint box grid. It fades out completely behind the text so reading stays easy. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-position:50%_0] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_50%,transparent_40%,black_100%)] [-webkit-mask-image:radial-gradient(ellipse_55%_60%_at_50%_50%,transparent_40%,black_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.03)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_50%,black_20%,transparent_100%)]"
       />
 
-      {/* A few light green boxes on the grid (xl screens and up, sides only) */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden xl:block">
-        {cells.map((c, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-[3px] border border-emerald-200/60 bg-emerald-100/70"
-            style={{
-              width: GRID,
-              height: GRID,
-              left: `calc(50% + ${-GRID / 2 + GRID * c.k}px)`,
-              top: GRID * c.j,
-            }}
-            animate={{ opacity: [0.15, 0.7, 0.15] }}
-            transition={{ duration: c.duration, repeat: Infinity, ease: "easeInOut", delay: c.delay }}
-          />
-        ))}
-      </div>
-
-      {/* Tool icons (xl screens and up). They sit behind the text layer and never overlap it. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden xl:block">
-        {tools.map((t, i) => (
-          <ToolTile key={i} tool={t} index={i} />
-        ))}
-      </div>
-
-      {/* Fade to white at the bottom so the next section blends in */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-white"
-      />
-
-      {/* ===== Centre content: text only ===== */}
-      <div className="relative mx-auto w-full max-w-5xl px-5 text-center lg:px-8">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto inline-flex items-center gap-2.5 rounded-full border border-gray-200 bg-white/80 px-4 py-1.5 text-xs font-medium text-gray-700 shadow-sm backdrop-blur"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          AI Transformation Partner
-        </motion.div>
-
-        {/* Headline (tagline unchanged) */}
-        <motion.h1
-          initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="mx-auto mt-7 max-w-4xl text-balance text-5xl font-bold leading-[1.08] tracking-tight text-gray-900 sm:text-6xl md:text-7xl"
-        >
-          AI That Runs Your Business{" "}
-          <motion.span
-            className="bg-gradient-to-r from-emerald-700 via-emerald-400 to-emerald-700 bg-[length:200%_100%] bg-clip-text text-transparent"
-            animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* Left: Strictly Tagline + Description + 2 Buttons */}
+        <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="max-w-xl text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl lg:text-[58px]"
           >
-            While You Sleep
-          </motion.span>
-        </motion.h1>
+            End hospital paperwork.{" "}
+            <span className="text-emerald-700">Focus on patients.</span>
+          </motion.h1>
 
-        {/* Subtext */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="mx-auto mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-gray-600 sm:text-xl md:text-[22px]"
-        >
-          Greek Root AI builds custom chatbots, voice agents and automation
-          that answer your customers, follow up on leads and handle repetitive
-          work 24/7, so your team can focus on growth.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+            className="mt-4 max-w-lg text-pretty text-sm leading-relaxed text-neutral-600 sm:mt-5 sm:text-lg"
+          >
+            Greek Root AI builds custom automation for hospitals and clinics—turning
+            manual intake, prior authorizations, and billing forms into clean,
+            automated workflows.
+          </motion.p>
 
-        {/* Buttons (big, black & white) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mx-auto mt-10 flex w-full flex-col items-center justify-center gap-4 sm:flex-row"
-        >
-          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.16, ease: "easeOut" }}
+            className="mt-7 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center lg:justify-start"
+          >
             <Link
-              href="/contact"
-              className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full border border-black bg-black px-9 py-4 text-base font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition-colors duration-300 hover:bg-gray-900 sm:w-auto sm:min-w-[300px]"
+              href="/request-review"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-neutral-950 px-6 py-3.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-neutral-800 sm:w-auto sm:px-7"
             >
-              <span
-                aria-hidden
-                className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-              />
-              <CalendarCheck className="relative h-5 w-5" />
-              <span className="relative">Book a Free Discovery Call</span>
-              <ArrowRight className="relative h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+              <span>Request a Review</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+
+            <Link
+              href="/how-it-works"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-neutral-300 bg-white px-6 py-3.5 text-sm font-medium text-neutral-900 transition-colors duration-200 hover:border-neutral-950 sm:w-auto sm:px-7"
+            >
+              <span>How It Works</span>
             </Link>
           </motion.div>
+        </div>
 
-          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-black bg-white px-9 py-4 text-base font-semibold text-black shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-colors duration-300 hover:bg-gray-100 sm:w-auto sm:min-w-[300px]"
-            >
-              <SiWhatsapp className="h-5 w-5" />
-              Message on WhatsApp
-            </a>
-          </motion.div>
-        </motion.div>
-
-        {/* Reassurance line */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-6 text-xs text-gray-500"
+        {/* Right: Lag-Free Paperwork → Automated Clearance Visual */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
+          className="mx-auto flex w-full max-w-md items-center justify-center lg:col-span-6 lg:max-w-lg"
         >
-          Free consultation · No obligation · Tailored to your business
-        </motion.p>
+          <div className="relative w-full overflow-hidden rounded-[4px] border border-neutral-200/90 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.08)] sm:p-7">
+            {/* Header */}
+            <div className="relative z-10 flex items-center justify-between gap-2 border-b border-neutral-200/80 pb-3.5 sm:pb-4">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                <span className="text-xs font-semibold tracking-tight text-neutral-900">
+                  Greek Root AI
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-[2px] bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-800 sm:text-[11px]">
+                <Sparkles className="h-3 w-3" />
+                Auto-Clearing
+              </span>
+            </div>
+
+            {/* Live Document Rows (staggered professional entrance) */}
+            <div className="relative z-10 mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
+              {docs.map((doc, i) => (
+                <motion.div
+                  key={doc.name}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.22 + i * 0.08,
+                    ease: "easeOut",
+                  }}
+                  className="relative flex items-center justify-between gap-2.5 rounded-[2px] border border-neutral-200 bg-neutral-50/70 px-3 py-3 sm:gap-3 sm:px-4 sm:py-3.5"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-neutral-200 bg-white text-neutral-600 sm:h-9 sm:w-9">
+                      <FileText className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0 text-left">
+                      <p className="truncate text-xs font-medium text-neutral-900 sm:text-sm">
+                        {doc.name}
+                      </p>
+                      <p className="truncate text-[10px] text-neutral-500 sm:text-[11px]">
+                        {doc.meta}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Subtle GPU-friendly opacity pulse */}
+                  <motion.div
+                    animate={{ opacity: [0.68, 1, 0.68] }}
+                    transition={{
+                      duration: 3.2,
+                      repeat: Infinity,
+                      delay: i * 0.7,
+                      ease: "easeInOut",
+                    }}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-emerald-200 bg-emerald-50 px-2 py-1 text-[10px] font-medium text-emerald-800 will-change-[opacity] sm:gap-1.5 sm:px-2.5 sm:text-[11px]"
+                  >
+                    <CheckCircle2 className="h-3 w-3 text-emerald-700 sm:h-3.5 sm:w-3.5" />
+                    Cleared
+                  </motion.div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Progress Bar Indicator */}
+            <div className="relative z-10 mt-4 border-t border-neutral-200/80 pt-3.5 sm:mt-5 sm:pt-4">
+              <div className="flex items-center justify-between text-[10px] text-neutral-500 sm:text-[11px]">
+                <span>Manual paperwork removed</span>
+                <span className="font-medium text-neutral-900">EHR Synced</span>
+              </div>
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
+                <motion.div
+                  animate={{ x: ["-60%", "140%"] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="h-full w-1/2 rounded-full bg-emerald-600 will-change-transform"
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
