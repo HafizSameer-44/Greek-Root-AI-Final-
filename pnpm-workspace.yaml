@@ -1,5 +1,0 @@
-allowBuilds:
-  msw: false
-  sharp: false
-minimumReleaseAgeExclude:
-  - resend@6.30.0
