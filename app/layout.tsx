@@ -1,28 +1,28 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Hanken_Grotesk } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/navbar'
 import Footer from '@/components/footer'
+import { site } from '@/lib/site'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const hanken = Hanken_Grotesk({
+  variable: '--font-hanken',
   subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Greek Root AI — Building AI That Works While You Sleep',
-  description:
-    'Greek Root AI builds intelligent automation, AI agents, and smart business systems that help companies scale effortlessly with artificial intelligence.',
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'Greek Root AI | AI Automation for US Healthcare Administration',
+    template: '%s | Greek Root AI',
+  },
+  description: site.description,
   icons: {
     icon: '/icon.png',
   },
-    verification: {
+  verification: {
     google: 'google-site-verification=CfldhLg8HSl4f6E1Cvk2IBB4aUdWS_-3D6LFECb2Ag4',
   },
 }
@@ -31,25 +31,34 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/assets/brand/mark-green.svg`,
+  description: site.description,
+  email: site.email,
+  foundingDate: '2026',
+  sameAs: [site.linkedin],
+  areaServed: 'US',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-    >
-      <body className="bg-white text-black font-sans antialiased">
+    <html lang="en" className={hanken.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#content" className="btn btn-ink fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0">
+          Skip to content
+        </a>
         <Navbar />
-        <main className="min-h-screen bg-white">
+        <main id="content" className="min-h-[60vh] overflow-x-clip bg-white">
           {children}
         </main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
 }
-

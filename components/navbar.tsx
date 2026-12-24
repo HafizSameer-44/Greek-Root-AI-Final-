@@ -1,404 +1,212 @@
-"use client"
+'use client'
 
-import { useEffect, useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { usePathname } from "next/navigation"
-import { Menu, X, ArrowRight, ChevronDown } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
-import { cn } from "@/lib/utils"
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { Mark } from '@/components/site'
+import { services } from '@/lib/services'
+import { companyNav, industriesNav, resourcesNav, site } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
-const industries = [
-  { href: "/industries/clinics", label: "Clinics", note: "Intake, scheduling & billing ops" },
-  { href: "/industries/hospitals", label: "Hospitals", note: "Prior auth & multi-dept routing" },
-  { href: "/industries/specialty-practices", label: "Specialty Practices", note: "Custom RCM & paperwork relief" },
-]
+interface NavItem {
+  href: string
+  label: string
+  note?: string
+}
+interface NavGroup extends NavItem {
+  items?: NavItem[]
+  /** Extra paths that belong to this group */
+  also?: string[]
+}
 
-const resources = [
-  { href: "/about", label: "About", note: "Our mission & healthcare focus" },
-  { href: "/resources/guides", label: "Implementation Guides", note: "Step-by-step workflow playbooks" },
-  { href: "/resources/workflows", label: "Case Workflows", note: "Real clinic automation setups" },
+const groups: NavGroup[] = [
+  { href: '/services', label: 'Services', items: services.map((s) => ({ href: `/services/${s.slug}`, label: s.name, note: s.navNote })) },
+  { href: '/industries', label: 'Industries', items: industriesNav },
+  { href: '/how-it-works', label: 'How It Works' },
+  { href: '/resources', label: 'Resources', items: resourcesNav, also: ['/security-faq'] },
+  { href: '/about', label: 'Company', items: companyNav, also: ['/team'] },
 ]
 
 export function Navbar() {
   const pathname = usePathname()
-
+  const [menu, setMenu] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
-  const [industriesOpen, setIndustriesOpen] = useState(false)
-  const [resourcesOpen, setResourcesOpen] = useState(false)
-  const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false)
-  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setOpen(false)
-    setIndustriesOpen(false)
-    setResourcesOpen(false)
+    setMenu(null)
   }, [pathname])
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-  const industriesActive = pathname === "/industries" || pathname.startsWith("/industries/")
-  const resourcesActive =
-    pathname === "/resources" ||
-    pathname.startsWith("/resources/") ||
-    pathname === "/about"
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMenu(null)
+      setOpen((was) => {
+        if (was) toggleRef.current?.focus()
+        return false
+      })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  // Hold the page still behind the mobile menu, and close it if the window grows.
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const close = () => mq.matches && setOpen(false)
+    mq.addEventListener('change', close)
+    return () => {
+      document.documentElement.style.overflow = ''
+      mq.removeEventListener('change', close)
+    }
+  }, [open])
+
+  const active = (g: NavGroup) => [g.href, ...(g.also ?? [])].some((h) => pathname === h || pathname.startsWith(`${h}/`))
 
   return (
-    <motion.header
-      initial={{ y: -12, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
+    <header
+      id="top"
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-all duration-200",
-        scrolled
-          ? "border-neutral-200/90 bg-white/95 shadow-[0_6px_24px_rgba(15,23,42,0.05)] backdrop-blur-md"
-          : "border-neutral-200/70 bg-white/90 backdrop-blur-md"
+        'sticky top-0 z-50 border-b transition-[border-color,background-color] duration-300',
+        open ? 'bg-white' : 'bg-white/95 backdrop-blur-md',
+        scrolled || open ? 'border-line' : 'border-transparent',
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
-        {/* Clean Logo */}
-        <Link href="/" className="group flex shrink-0 items-center gap-2">
-          <Image
-            src="/icon.png"
-            alt="Greek Root AI logo"
-            width={36}
-            height={36}
-            className="h-7 w-7 rounded-none object-contain transition-transform duration-200 group-hover:scale-105 sm:h-9 sm:w-9"
-            priority
-          />
-          <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-neutral-950 sm:text-base">
-            Greek Root <span className="text-emerald-700">AI</span>
-          </span>
+      <div className="mx-auto flex h-[4.5rem] w-full max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        <Link href="/" className="group flex min-h-11 shrink-0 items-center gap-2.5" aria-label="Greek Root AI, home">
+          <Mark className="size-9 text-brand transition-transform duration-700 ease-[cubic-bezier(.22,.8,.2,1)] group-hover:rotate-[51.4deg]" />
+          <span className="whitespace-nowrap text-[1.3125rem] font-semibold leading-none tracking-[-0.035em]">Greek Root AI</span>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          <Link
-            href="/services"
-            aria-current={isActive("/services") ? "page" : undefined}
-            className={cn(
-              "rounded-[2px] px-3.5 py-2 text-sm font-medium transition-colors",
-              isActive("/services")
-                ? "bg-emerald-50 text-emerald-800"
-                : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
-            )}
-          >
-            Services
-          </Link>
-
-          {/* Industries hover dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setIndustriesOpen(true)}
-            onMouseLeave={() => setIndustriesOpen(false)}
-          >
-            <Link
-              href="/industries"
-              aria-expanded={industriesOpen}
-              aria-current={industriesActive ? "page" : undefined}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-[2px] px-3.5 py-2 text-sm font-medium transition-colors",
-                industriesActive
-                  ? "bg-emerald-50 text-emerald-800"
-                  : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
-              )}
+        <nav aria-label="Primary" className="hidden h-full items-stretch lg:flex">
+          {groups.map((g) => (
+            <div
+              key={g.href}
+              className="relative flex items-center"
+              onMouseEnter={() => setMenu(g.items ? g.href : null)}
+              onMouseLeave={() => setMenu(null)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu(null)
+              }}
             >
-              <span>Industries</span>
-              <ChevronDown
-                className={cn(
-                  "h-3.5 w-3.5 transition-transform duration-200",
-                  industriesOpen && "rotate-180"
-                )}
-              />
-            </Link>
-
-            <AnimatePresence>
-              {industriesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute left-0 top-full pt-2"
+              <div className={cn('flex h-10 items-center rounded-full transition-colors duration-300', menu === g.href ? 'bg-surface' : 'hover:bg-surface')}>
+                <Link
+                  href={g.href}
+                  aria-current={pathname === g.href ? 'page' : undefined}
+                  onClick={() => setMenu(null)}
+                  className={cn('flex h-full items-center gap-2 whitespace-nowrap rounded-full pl-3.5 text-[0.9375rem] font-[500]', !g.items && 'pr-3.5')}
                 >
-                  <div className="w-72 rounded-[4px] border border-neutral-200 bg-white p-1.5 shadow-[0_14px_36px_rgba(15,23,42,0.10)]">
-                    {industries.map((item) => (
+                  {g.label}
+                </Link>
+                {g.items && (
+                  <button
+                    type="button"
+                    aria-label={`${g.label} menu`}
+                    aria-expanded={menu === g.href}
+                    onClick={() => setMenu(menu === g.href ? null : g.href)}
+                    className="flex h-full items-center rounded-full pl-1 pr-2.5"
+                  >
+                    <ChevronDown aria-hidden className={cn('size-4 transition-transform duration-300', menu === g.href && 'rotate-180')} />
+                  </button>
+                )}
+              </div>
+              {g.items && menu === g.href && (
+                <div className={cn('absolute top-full z-10', g.items.length > 4 ? '-left-24 w-[41rem]' : 'left-0 w-80')}>
+                  <div className={cn('menu-in panel p-2', g.items.length > 4 && 'grid grid-cols-2')}>
+                    {g.items.map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
-                        className="group flex flex-col rounded-[2px] px-3.5 py-2.5 transition-colors hover:bg-emerald-50/70"
+                        onClick={() => setMenu(null)}
+                        aria-current={pathname === item.href ? 'page' : undefined}
+                        className="block rounded-[0.875rem] px-4 py-3.5 transition-colors duration-200 hover:bg-surface focus-visible:bg-surface"
                       >
-                        <span className="flex items-center justify-between text-sm font-medium text-neutral-900 group-hover:text-emerald-800">
-                          {item.label}
-                          <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
-                        </span>
-                        <span className="text-xs text-neutral-500">{item.note}</span>
+                        <span className="block font-[550] leading-tight tracking-[-0.012em]">{item.label}</span>
+                        <span className="mt-1 block text-sm leading-snug text-quiet">{item.note}</span>
                       </Link>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
-          </div>
-
-          <Link
-            href="/how-it-works"
-            aria-current={isActive("/how-it-works") ? "page" : undefined}
-            className={cn(
-              "rounded-[2px] px-3.5 py-2 text-sm font-medium transition-colors",
-              isActive("/how-it-works")
-                ? "bg-emerald-50 text-emerald-800"
-                : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
-            )}
-          >
-            How It Works
-          </Link>
-
-          {/* Resources hover dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setResourcesOpen(true)}
-            onMouseLeave={() => setResourcesOpen(false)}
-          >
-            <Link
-              href="/resources"
-              aria-expanded={resourcesOpen}
-              aria-current={resourcesActive ? "page" : undefined}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-[2px] px-3.5 py-2 text-sm font-medium transition-colors",
-                resourcesActive
-                  ? "bg-emerald-50 text-emerald-800"
-                  : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
-              )}
-            >
-              <span>Resources</span>
-              <ChevronDown
-                className={cn(
-                  "h-3.5 w-3.5 transition-transform duration-200",
-                  resourcesOpen && "rotate-180"
-                )}
-              />
-            </Link>
-
-            <AnimatePresence>
-              {resourcesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute left-0 top-full pt-2"
-                >
-                  <div className="w-72 rounded-[4px] border border-neutral-200 bg-white p-1.5 shadow-[0_14px_36px_rgba(15,23,42,0.10)]">
-                    {resources.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="group flex flex-col rounded-[2px] px-3.5 py-2.5 transition-colors hover:bg-emerald-50/70"
-                      >
-                        <span className="flex items-center justify-between text-sm font-medium text-neutral-900 group-hover:text-emerald-800">
-                          {item.label}
-                          <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
-                        </span>
-                        <span className="text-xs text-neutral-500">{item.note}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <Link
-            href="/security-faq"
-            aria-current={isActive("/security-faq") ? "page" : undefined}
-            className={cn(
-              "rounded-[2px] px-3.5 py-2 text-sm font-medium transition-colors",
-              isActive("/security-faq")
-                ? "bg-emerald-50 text-emerald-800"
-                : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
-            )}
-          >
-            Security & FAQ
-          </Link>
+            </div>
+          ))}
         </nav>
 
-        {/* Desktop Square CTA */}
-        <div className="hidden items-center lg:flex">
-          <Link
-            href="/request-review"
-            className="group inline-flex items-center justify-center gap-2 rounded-[2px] bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-neutral-800"
-          >
-            <span>Request a Review</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
-        </div>
+        <Link href="/request-review" className="btn btn-ink !hidden !min-h-11 whitespace-nowrap !px-5 !py-2 !text-[0.9375rem] lg:!inline-flex">
+          Request a review
+        </Link>
 
-        {/* Mobile menu toggle */}
         <button
+          ref={toggleRef}
           type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-neutral-200 bg-white text-neutral-900 transition-colors hover:bg-neutral-100 sm:h-10 sm:w-10 lg:hidden"
+          aria-controls="mobile-menu"
+          className="-mr-2.5 flex size-12 shrink-0 items-center justify-center rounded-full lg:hidden"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="max-h-[calc(100svh-64px)] overflow-y-auto overscroll-contain border-t border-neutral-200 bg-white shadow-lg lg:hidden"
-          >
-            <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
-              <Link
-                href="/services"
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "rounded-[2px] px-3.5 py-2.5 text-sm font-medium transition-colors",
-                  isActive("/services")
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "text-neutral-800 hover:bg-neutral-100"
-                )}
-              >
-                Services
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="menu-in absolute inset-x-0 top-full flex h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto overscroll-contain bg-white px-5 pb-8 pt-2 sm:px-8 lg:hidden"
+        >
+          {groups.map((g) =>
+            g.items ? (
+              <details key={g.href} className="group border-b" open={active(g)}>
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between">
+                  <span className="text-2xl font-[500] tracking-[-0.03em]">{g.label}</span>
+                  <ChevronDown aria-hidden className="size-5 transition-transform duration-300 group-open:rotate-180" />
+                </summary>
+                <ul className="pb-4">
+                  {[{ href: g.href, label: g.href === '/services' ? 'All services' : g.href === '/about' ? '' : `All ${g.label.toLowerCase()}` }, ...g.items]
+                    .filter((i) => i.label)
+                    .map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={pathname === item.href ? 'page' : undefined}
+                          className={cn('flex min-h-12 items-center rounded-xl px-3', pathname === item.href ? 'bg-surface font-[550]' : 'text-quiet')}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </details>
+            ) : (
+              <Link key={g.href} href={g.href} onClick={() => setOpen(false)} className="flex min-h-16 items-center border-b text-2xl font-[500] tracking-[-0.03em]">
+                {g.label}
               </Link>
-
-              {/* Mobile Industries Accordion */}
-              <div className="rounded-[2px] border border-neutral-100 bg-neutral-50/70 p-1">
-                <button
-                  type="button"
-                  onClick={() => setMobileIndustriesOpen((prev) => !prev)}
-                  className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-neutral-800"
-                >
-                  <span>Industries</span>
-                  <ChevronDown
-                    className={cn(
-                      "h-4 w-4 transition-transform duration-200",
-                      mobileIndustriesOpen && "rotate-180"
-                    )}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {mobileIndustriesOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.18 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="flex flex-col gap-0.5 px-2 pb-2 pt-1">
-                        {industries.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setOpen(false)}
-                            className="rounded-[2px] px-3 py-2 text-sm text-neutral-600 hover:bg-white hover:text-neutral-950"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <Link
-                href="/how-it-works"
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "rounded-[2px] px-3.5 py-2.5 text-sm font-medium transition-colors",
-                  isActive("/how-it-works")
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "text-neutral-800 hover:bg-neutral-100"
-                )}
-              >
-                How It Works
-              </Link>
-
-              {/* Mobile Resources Accordion */}
-              <div className="rounded-[2px] border border-neutral-100 bg-neutral-50/70 p-1">
-                <button
-                  type="button"
-                  onClick={() => setMobileResourcesOpen((prev) => !prev)}
-                  className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-neutral-800"
-                >
-                  <span>Resources</span>
-                  <ChevronDown
-                    className={cn(
-                      "h-4 w-4 transition-transform duration-200",
-                      mobileResourcesOpen && "rotate-180"
-                    )}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {mobileResourcesOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.18 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="flex flex-col gap-0.5 px-2 pb-2 pt-1">
-                        {resources.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setOpen(false)}
-                            className="rounded-[2px] px-3 py-2 text-sm text-neutral-600 hover:bg-white hover:text-neutral-950"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <Link
-                href="/security-faq"
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "rounded-[2px] px-3.5 py-2.5 text-sm font-medium transition-colors",
-                  isActive("/security-faq")
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "text-neutral-800 hover:bg-neutral-100"
-                )}
-              >
-                Security & FAQ
-              </Link>
-
-              <Link
-                href="/request-review"
-                onClick={() => setOpen(false)}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-neutral-950 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800"
-              >
-                <span>Request a Review</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            ),
+          )}
+          <div className="mt-auto pt-8">
+            <Link href="/request-review" onClick={() => setOpen(false)} className="btn btn-ink w-full">
+              Request a review
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
+            <a href={`mailto:${site.email}`} className="mt-3 flex min-h-12 items-center justify-center font-[550]">
+              {site.email}
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   )
 }

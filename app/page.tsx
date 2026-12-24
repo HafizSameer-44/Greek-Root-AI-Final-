@@ -1,486 +1,245 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Hero } from '@/components/hero'
+import { Reveal } from '@/components/motion'
+import { ArrowLink, Button, Faq, Photo, ReviewCta, SectionHead, Wrap } from '@/components/site'
+import { Visual } from '@/components/visuals'
+import { industries } from '@/lib/industries'
+import { services, type Service } from '@/lib/services'
+import { faqs, pageMeta, site } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
-"use client"
+export const metadata: Metadata = {
+  ...pageMeta('AI Automation for US Healthcare Administration', site.description, '/'),
+  title: { absolute: 'Greek Root AI | AI Automation for US Healthcare Administration' },
+}
 
-import Link from "next/link"
-import { motion } from "framer-motion"
-import {
-  ArrowRight,
-  ShieldCheck,
-  FileCheck2,
-  ClipboardList,
-  Clock3,
-  Workflow,
-  CheckCircle2,
-  Building2,
-  FileText,
-  RefreshCw,
-  Stethoscope,
-  Users,
-} from "lucide-react"
-
-import { Hero } from "@/components/hero"
-
-const services = [
-  {
-    number: "01",
-    icon: ShieldCheck,
-    title: "Eligibility Verification",
-    description:
-      "Simplify insurance eligibility checks and organize coverage information through structured automated workflows.",
-    tags: ["Coverage Checks", "Insurance Data"],
-  },
-  {
-    number: "02",
-    icon: FileCheck2,
-    title: "Prior Authorization",
-    description:
-      "Streamline authorization paperwork, organize required documentation, and simplify submission workflows.",
-    tags: ["Authorization", "Documentation"],
-  },
-  {
-    number: "03",
-    icon: ClipboardList,
-    title: "Denial Appeals",
-    description:
-      "Organize denial information, supporting documents, and appeal preparation workflows.",
-    tags: ["Denial Management", "Appeal Support"],
-  },
-  {
-    number: "04",
-    icon: FileText,
-    title: "Patient Intake & Documentation",
-    description:
-      "Simplify repetitive administrative tasks by organizing patient intake and document workflows.",
-    tags: ["Patient Intake", "Digital Forms"],
-  },
-  {
-    number: "05",
-    icon: RefreshCw,
-    title: "Billing & Claims Workflows",
-    description:
-      "Make billing administration more organized through structured document and claims workflows.",
-    tags: ["Claims", "Billing Operations"],
-  },
-  {
-    number: "06",
-    icon: Workflow,
-    title: "Custom Healthcare Automation",
-    description:
-      "Build AI-powered automation around the specific administrative processes your healthcare organization needs.",
-    tags: ["Custom Workflows", "AI Automation"],
-  },
+const ruleFacts = [
+  { figure: '72 hours', text: 'to answer an urgent prior authorization request' },
+  { figure: '7 days', text: 'to answer a standard request, in calendar days' },
+  { figure: '2026', text: 'when payers must give a specific reason for a denial' },
+  { figure: '2027', text: 'when payer prior authorization APIs begin to fall due' },
 ]
 
 const challenges = [
-  {
-    icon: FileText,
-    title: "Manual Documentation",
-    description:
-      "Repetitive forms and document handling consume valuable administrative time.",
-  },
-  {
-    icon: Clock3,
-    title: "Time-Consuming Tasks",
-    description:
-      "Repeated administrative processes can slow down everyday operations.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Insurance Verification",
-    description:
-      "Insurance checks often require repetitive information gathering.",
-  },
-  {
-    icon: Workflow,
-    title: "Disconnected Workflows",
-    description:
-      "Information moving between different processes can create unnecessary complexity.",
-  },
+  { title: 'The same details, typed again', text: 'A patient’s plan is entered at scheduling, checked at the desk, copied to a portal and typed once more for the claim. Each copy is a chance for an error.' },
+  { title: 'Rules that change by payer', text: 'What one plan approves on a form, another wants with notes, imaging and a phone call. Much of that knowledge lives with one experienced coordinator.' },
+  { title: 'Evidence buried in documents', text: 'The sentence that would support a request is often in the record already, somewhere in a faxed bundle that nobody has had time to read.' },
+  { title: 'Problems found too late', text: 'An expired plan is easy to fix before the visit. Found on a remittance weeks later, it becomes a denial, an appeal and a deadline.' },
 ]
 
-const steps = [
-  {
-    number: "01",
-    title: "Understand",
-    description:
-      "We learn how your healthcare administrative workflows operate and identify repetitive tasks.",
-    label: "Understand your needs",
-  },
-  {
-    number: "02",
-    title: "Automate",
-    description:
-      "We design custom AI-powered workflows around your organization's operational requirements.",
-    label: "Build your solution",
-  },
-  {
-    number: "03",
-    title: "Improve",
-    description:
-      "Your team can work with more organized processes while maintaining human oversight.",
-    label: "Support your workflow",
-  },
+const method = [
+  { title: 'Audit', text: 'We map one workflow with the people who do it: steps, systems, volumes and exceptions.' },
+  { title: 'Rules', text: 'Payer checklists, required fields and approval points are written down and agreed.' },
+  { title: 'Build', text: 'The automation is built and tested in a staged environment around your existing systems.' },
+  { title: 'Pilot', text: 'It runs beside your team in one department, and expands only when the results hold.' },
 ]
 
-const benefits = [
-  "Healthcare-focused automation",
-  "Reduced repetitive administration",
-  "Organized documentation processes",
-  "Human review and oversight",
-  "Solutions designed around your operations",
+const reasons = [
+  { title: 'Healthcare administration only', text: 'We do not build clinical tools or general chatbots. The work between patient and payer is all we do.' },
+  { title: 'Approval is part of the design', text: 'Every workflow states which steps are automated and which wait for a person. You set the line.' },
+  { title: 'Sources, not summaries', text: 'Extracted values and drafted statements point to the page they came from, so staff can check them in seconds.' },
+  { title: 'Plain about what we know', text: 'We are a young company, founded in 2026. We publish no invented results. We would rather prove one workflow with you.' },
 ]
+
+function Feature({ s, flip }: { s: Service; flip?: boolean }) {
+  return (
+    <article className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
+      <Visual name={s.visual} className={cn('lg:col-span-7 lg:min-h-[33rem]', flip && 'lg:order-2')} />
+      <Reveal className="lg:col-span-5">
+        <h3 className="type-section !text-[clamp(1.75rem,1.4rem+1.3vw,2.625rem)]">{s.headline}</h3>
+        <p className="type-deck mt-5">{s.summary}</p>
+        <ArrowLink href={`/services/${s.slug}`} className="mt-5">
+          {s.name}
+        </ArrowLink>
+      </Reveal>
+    </article>
+  )
+}
 
 export default function Home() {
+  const [eligibility, prior, denials, rcm, ...rest] = services
   return (
-    <main className="min-h-screen bg-white text-neutral-950">
-
-      {/* HERO SECTION */}
+    <>
       <Hero />
 
-      {/* HEALTHCARE CHALLENGES */}
-      <section className="border-y border-neutral-200 bg-neutral-50/70 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
-                The Challenge
-              </span>
-
-              <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                Healthcare teams deserve better than endless paperwork.
-              </h2>
-
-              <p className="mt-5 max-w-lg text-sm leading-7 text-neutral-600 sm:text-base">
-                Hospitals and clinics manage countless administrative
-                processes every day. From insurance verification to
-                authorization requests, repetitive paperwork takes
-                valuable time away from important work.
-              </p>
-            </motion.div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {challenges.map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: i * 0.08,
-                  }}
-                  className="group border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
-                >
-                  <item.icon className="h-5 w-5 text-emerald-700 transition-transform duration-300 group-hover:scale-110" />
-
-                  <h3 className="mt-5 text-sm font-semibold">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 text-xs leading-6 text-neutral-500">
-                    {item.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section
-        id="services"
-        className="scroll-mt-24 py-24 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
-                Our Services
-              </span>
-
-              <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-                Intelligent automation for healthcare operations.
-              </h2>
-
-              <p className="mt-4 max-w-xl text-sm leading-7 text-neutral-600 sm:text-base">
-                Practical AI-powered solutions designed to simplify
-                administrative workflows across healthcare organizations.
-              </p>
-            </div>
-
-            <Link
-              href="/services"
-              className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-emerald-700"
-            >
-              Explore all services
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-
-          </div>
-
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-            {services.map((service, i) => (
-              <motion.div
-                key={service.number}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: i * 0.07,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -6 }}
-                className="group relative flex min-h-[290px] flex-col overflow-hidden border border-neutral-200 bg-white p-7 transition-all duration-300 hover:border-emerald-300 hover:shadow-[0_18px_45px_rgba(15,23,42,0.07)]"
-              >
-                <div className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-emerald-600 transition-transform duration-300 group-hover:scale-x-100" />
-
-                <div className="flex items-center justify-between">
-
-                  <div className="flex h-12 w-12 items-center justify-center border border-neutral-200 bg-neutral-50 transition-all duration-300 group-hover:border-emerald-200 group-hover:bg-emerald-50">
-                    <service.icon className="h-5 w-5 text-neutral-700 transition-all duration-300 group-hover:scale-110 group-hover:text-emerald-700" />
-                  </div>
-
-                  <span className="text-xs font-medium tracking-wider text-neutral-300 transition-colors group-hover:text-emerald-700">
-                    {service.number}
-                  </span>
-
-                </div>
-
-                <h3 className="mt-8 text-lg font-semibold tracking-tight text-neutral-950">
-                  {service.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-neutral-500">
-                  {service.description}
-                </p>
-
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-[10px] font-medium text-neutral-500"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="pointer-events-none absolute bottom-0 right-0 h-24 w-24 translate-x-8 translate-y-8 rounded-full bg-emerald-50 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
-
-              </motion.div>
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section
-        id="how-it-works"
-        className="scroll-mt-24 border-y border-neutral-200 bg-neutral-50/70 py-24 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <div className="mx-auto max-w-2xl text-center">
-
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
-              How We Work
-            </span>
-
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              A smarter approach to healthcare automation.
+      {/* Industry introduction */}
+      <section id="healthcare-operations" className="scroll-mt-24">
+        <Wrap className="py-24 sm:py-36">
+          <Reveal className="max-w-[62rem]">
+            <h2 className="type-section">
+              Every visit creates administrative work before and after care. <span className="text-quiet">We build software that does the reading, checking and preparing, so skilled people can use their judgment where it counts.</span>
             </h2>
-
-            <p className="mt-5 text-sm leading-7 text-neutral-600 sm:text-base">
-              Every healthcare organization works differently.
-              We build around your processes, your challenges,
-              and your operational needs.
-            </p>
-
-          </div>
-
-          <div className="relative mt-16 grid gap-5 md:grid-cols-3">
-
-            <div className="absolute left-[16%] right-[16%] top-7 hidden h-px bg-neutral-200 md:block">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, ease: "easeOut" }}
-                className="h-full origin-left bg-emerald-500"
-              />
-            </div>
-
-            {steps.map((step, i) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: 0.5,
-                  delay: i * 0.15,
-                }}
-                className="relative border border-neutral-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_15px_35px_rgba(15,23,42,0.05)]"
-              >
-
-                <div className="relative z-10 flex h-14 w-14 items-center justify-center border border-emerald-200 bg-emerald-50 text-sm font-semibold text-emerald-800">
-                  {step.number}
-                </div>
-
-                <h3 className="mt-9 text-xl font-semibold tracking-tight">
-                  {step.title}
-                </h3>
-
-                <p className="mt-4 text-sm leading-7 text-neutral-500">
-                  {step.description}
-                </p>
-
-                <div className="mt-7 flex items-center gap-2 text-xs font-medium text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-                  {step.label}
-                </div>
-
-              </motion.div>
-            ))}
-
-          </div>
-        </div>
+          </Reveal>
+        </Wrap>
       </section>
 
-      {/* WHY GREEK ROOT AI */}
-      <section className="py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Featured solutions */}
+      <section id="services" className="scroll-mt-24">
+        <Wrap className="grid gap-20 sm:gap-28">
+          <Feature s={prior} />
+          <Feature s={eligibility} flip />
+          <Feature s={denials} />
+        </Wrap>
+      </section>
 
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      {/* Revenue cycle */}
+      <Wrap className="pt-24 sm:pt-36">
+        <section className="on-ink overflow-hidden rounded-media bg-ink px-6 py-14 text-white sm:px-12 sm:py-20 lg:px-16">
+          <SectionHead title={rcm.headline} text={rcm.deck}>
+            <ArrowLink href={`/services/${rcm.slug}`} className="mt-3">
+              Revenue cycle automation
+            </ArrowLink>
+          </SectionHead>
+          <Visual name="cycle" dark className="mt-8 !rounded-none !p-0 sm:mt-14" />
+        </section>
+      </Wrap>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
+      {/* Remaining services */}
+      <Wrap className="pt-24 sm:pt-36">
+        <SectionHead title="More ways to lighten the load.">
+          <ArrowLink href="/services">All eight services</ArrowLink>
+        </SectionHead>
+        <ul className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2">
+          {rest.map((s, i) => (
+            <Reveal as="li" key={s.slug} delay={(i % 2) * 90}>
+              <Link href={`/services/${s.slug}`} className="group flex h-full min-h-60 flex-col justify-between gap-10 rounded-media bg-surface p-7 transition-colors duration-500 hover:bg-brand sm:p-9">
+                <span className="type-story">{s.name}</span>
+                <span className="max-w-[32em] text-quiet transition-colors duration-500 group-hover:text-ink">{s.summary}</span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+      </Wrap>
 
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
-                Why Greek Root AI
-              </span>
-
-              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                Technology should support healthcare teams, not complicate their work.
-              </h2>
-
-              <p className="mt-5 text-sm leading-7 text-neutral-600 sm:text-base">
-                We focus on practical AI solutions that fit healthcare
-                administrative workflows. Our goal is to make repetitive
-                processes easier to manage while keeping people involved
-                in important decisions.
-              </p>
-
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="border border-neutral-200 bg-neutral-50/70 p-7 sm:p-9"
-            >
-
-              <div className="flex items-center gap-3 border-b border-neutral-200 pb-5">
-
-                <div className="flex h-11 w-11 items-center justify-center border border-emerald-100 bg-emerald-50">
-                  <Building2 className="h-5 w-5 text-emerald-700" />
+      {/* Industries */}
+      <Wrap className="pt-24 sm:pt-36">
+        <SectionHead title="Designed for the way your organization runs." text="Clinics, hospitals and specialty practices share payers and paperwork. Staffing, routing and approval are different in each." />
+        <div className="mt-10 grid gap-x-5 gap-y-10 sm:mt-14 md:grid-cols-3">
+          {industries.map((it, i) => (
+            <Reveal key={it.slug} delay={i * 90}>
+              <Link href={`/industries/${it.slug}`} className="block">
+                <div className="media aspect-[4/3] md:aspect-[4/5]">
+                  <Photo name={it.image} alt={it.alt} sizes="(min-width: 768px) 32vw, 94vw" className={it.image === 'hospital' ? 'object-[46%_50%]' : it.image === 'clinic' ? 'object-[14%_50%]' : 'object-[52%_50%]'} />
                 </div>
+                <h3 className="type-story mt-5">{it.name}</h3>
+                <p className="mt-1 text-quiet">{it.subtitle}</p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Wrap>
 
-                <div>
-                  <p className="text-sm font-semibold">
-                    Healthcare-focused
-                  </p>
-                  <p className="mt-1 text-xs text-neutral-500">
-                    Designed around operational needs
-                  </p>
-                </div>
+      {/* Challenges */}
+      <section id="healthcare-challenges" className="scroll-mt-24">
+        <Wrap className="pt-24 sm:pt-36">
+          <SectionHead title="Where administrative time goes." />
+          <div className="mt-10 grid gap-x-8 gap-y-10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+            {challenges.map((c, i) => (
+              <Reveal key={c.title} delay={i * 80} className="border-t border-ink pt-5">
+                <h3 className="type-item">{c.title}</h3>
+                <p className="type-body mt-3 !text-base">{c.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Wrap>
+      </section>
 
+      {/* Regulation */}
+      <Wrap className="pt-24 sm:pt-36">
+        <Reveal as="section" className="rounded-media bg-surface p-7 sm:p-12 lg:p-16">
+          <h2 className="type-section max-w-[17em]">Federal deadlines on prior authorization are here.</h2>
+          <dl className="mt-12 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+            {ruleFacts.map((f, i) => (
+              <div key={f.figure} style={{ '--i': i } as React.CSSProperties} className="seq">
+                <dt className="text-[clamp(2.5rem,2rem+1.6vw,3.5rem)] font-[500] leading-none tracking-[-0.05em]">{f.figure}</dt>
+                <dd className="mt-3 max-w-[15em] leading-snug text-quiet">{f.text}</dd>
               </div>
-
-              {benefits.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-3 border-b border-neutral-200 py-4 last:border-0"
-                >
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
-                  <span className="text-sm text-neutral-700">
-                    {item}
-                  </span>
-                </div>
-              ))}
-
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CONTACT CTA */}
-      <section className="px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
-
-        <div className="relative mx-auto max-w-7xl overflow-hidden border border-neutral-800 bg-neutral-950 px-7 py-16 sm:px-14 sm:py-20">
-
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_85%_50%,rgba(16,185,129,0.18),transparent_70%)]"
-          />
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative z-10 max-w-2xl"
-          >
-
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
-              Let's Work Together
-            </span>
-
-            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
-              Let's make healthcare operations simpler.
-            </h2>
-
-            <p className="mt-5 max-w-lg text-sm leading-7 text-neutral-400 sm:text-base">
-              Have repetitive administrative processes slowing
-              your healthcare team down? Let's explore how AI
-              automation can help.
-            </p>
-
-            <Link
-              href="/contact"
-              className="group mt-8 inline-flex items-center gap-2 bg-white px-7 py-3.5 text-sm font-medium text-neutral-950 transition-colors hover:bg-emerald-50"
+            ))}
+          </dl>
+          <p className="mt-12 max-w-[62em] text-sm leading-relaxed text-quiet">
+            Source:{' '}
+            <a
+              className="font-[550] text-ink"
+              href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Contact Greek Root AI
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
+              <span className="link-line">CMS fact sheet on rule CMS-0057-F</span>
+            </a>
+            . Applies to Medicare Advantage, Medicaid, CHIP and certain marketplace plans, with exceptions. The decision timeframes exclude marketplace
+            plans, and the rule excludes drugs.
+          </p>
+        </Reveal>
+      </Wrap>
 
-          </motion.div>
-
-        </div>
+      {/* How it works */}
+      <section id="how-it-works" className="scroll-mt-24">
+        <Wrap className="pt-24 sm:pt-36">
+          <SectionHead title="One workflow first. Then the next." text="We begin with a single queue, run beside your team, and extend only what has proved itself.">
+            <ArrowLink href="/how-it-works" className="mt-3">
+              See the full process
+            </ArrowLink>
+          </SectionHead>
+          <Reveal className="mt-12 sm:mt-16">
+            <span aria-hidden className="grow hidden h-0.5 bg-brand lg:block" />
+            <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+              {method.map((m, i) => (
+                <li key={m.title} style={{ '--i': i * 1.5 } as React.CSSProperties} className="seq flex flex-col items-start border-t py-7 lg:border-t-0">
+                  <h3 className="type-story">
+                    {i + 1}. {m.title}
+                  </h3>
+                  <p className="type-body mt-2 !text-base">{m.text}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </Wrap>
       </section>
 
-      {/* HOMEPAGE ENDS HERE — EXISTING FOOTER IS SEPARATE */}
+      {/* Why */}
+      <section id="why-greek-root-ai" className="scroll-mt-24">
+        <Wrap className="pt-24 sm:pt-36">
+          <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
+            <div className="media drift aspect-square lg:col-span-6">
+              <Photo name="mark" alt="The Greek Root AI mark in green relief on a white wall" sizes="(min-width: 1024px) 48vw, 94vw" className="object-[56%_50%]" />
+            </div>
+            <Reveal className="lg:col-span-6">
+              <h2 className="type-section">Technology that knows when to ask.</h2>
+              <dl className="mt-9 grid gap-x-9 gap-y-8 sm:grid-cols-2">
+                {reasons.map((r) => (
+                  <div key={r.title}>
+                    <dt className="type-item">{r.title}</dt>
+                    <dd className="type-body mt-2 !text-base">{r.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Button href="/about" variant="line" className="mt-10 w-full sm:w-auto">
+                About the company
+              </Button>
+            </Reveal>
+          </div>
+        </Wrap>
+      </section>
 
-    </main>
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-24">
+        <Wrap className="py-24 sm:py-36">
+          <div className="grid gap-x-12 gap-y-9 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <h2 className="type-section max-w-[9em]">Questions teams ask first.</h2>
+              <ArrowLink href="/security-faq" className="mt-4">
+                Security and all questions
+              </ArrowLink>
+            </Reveal>
+            <Reveal className="lg:col-span-7">
+              <Faq items={faqs.filter((f) => f.home)} />
+            </Reveal>
+          </div>
+        </Wrap>
+      </section>
+
+      <ReviewCta />
+    </>
   )
 }

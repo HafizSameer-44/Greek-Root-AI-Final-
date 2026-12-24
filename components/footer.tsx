@@ -1,210 +1,66 @@
+import Link from 'next/link'
+import { ArrowUp } from 'lucide-react'
+import { LinkedInIcon } from '@/components/brand-icons'
+import { Mark, Wrap } from '@/components/site'
+import { services } from '@/lib/services'
+import { companyNav, industriesNav, legalNav, resourcesNav, site } from '@/lib/site'
 
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+const columns = [
+  { title: 'Services', links: services.map((s) => ({ href: `/services/${s.slug}`, label: s.name })) },
+  { title: 'Industries', links: industriesNav },
+  {
+    title: 'Company',
+    links: [...companyNav, { href: '/how-it-works', label: 'How It Works' }, ...resourcesNav, { href: '/request-review', label: 'Contact' }],
+  },
+  { title: 'Policies', links: legalNav },
+]
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-white border-t border-gray-200">
-      <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8">
-
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1.2fr]">
-
-          {/* Company Info */}
-
-          <div>
-            <div className="flex items-center gap-3">
-              <Image
-                src="/icon.png"
-                alt="Greek Root AI logo"
-                width={46}
-                height={46}
-                className="rounded-none object-contain"
-              />
-
-              <div>
-                <h3 className="text-xl font-bold text-black">
-                  Greek Root AI
-                </h3>
-
-                <p className="text-xs uppercase tracking-[0.3em] text-green-600">
-                  AI Company
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-5 max-w-sm text-sm leading-6 text-gray-600">
-              Building intelligent AI solutions for healthcare
-              organizations, hospitals, and modern businesses
-              through practical automation and streamlined workflows.
-            </p>
-
-            <p className="mt-5 text-sm text-gray-700">
-              Contact:{" "}
-              <a
-                href="mailto:contact@greekroot.org"
-                className="text-green-700 transition hover:text-green-600"
-              >
-                contact@greekroot.org
-              </a>
-            </p>
+    <footer className="bg-white">
+      <Wrap className="pb-8 pt-14 sm:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[1.5fr_1.45fr_0.95fr_1.05fr_1.1fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Greek Root AI, home">
+              <Mark className="size-10 text-brand" />
+              <span className="text-2xl font-semibold tracking-[-0.035em]">Greek Root AI</span>
+            </Link>
+            <p className="mt-5 max-w-[19em] leading-relaxed text-quiet">AI automation for healthcare administration in the United States. Founded in 2026.</p>
+            <a href={`mailto:${site.email}`} className="mt-5 inline-flex min-h-11 items-center font-[550]">
+              <span className="link-line">{site.email}</span>
+            </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Greek Root AI on LinkedIn"
+              className="mt-3 flex size-11 items-center justify-center rounded-full bg-surface transition-colors duration-300 hover:bg-brand"
+            >
+              <LinkedInIcon className="size-[1.125rem]" />
+            </a>
           </div>
-
-          {/* Company */}
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-gray-800">
-              Company
-            </h4>
-
-            <div className="mt-6 space-y-3">
-              {[
-                { label: "Home", href: "/#top" },
-                { label: "The Challenge", href: "/#healthcare-challenges" },
-                { label: "Services", href: "/#services" },
-                { label: "How It Works", href: "/#how-it-works" },
-                { label: "Why Greek Root AI", href: "/#why-greek-root-ai" },
-                { label: "Contact", href: "/contact" },
-              ].map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group flex items-center justify-between text-sm text-gray-600 transition hover:text-green-600"
-                >
-                  {item.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Resources */}
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-gray-800">
-              Resources
-            </h4>
-
-            <div className="mt-6 space-y-3">
-              {[
-                { label: "About", href: "/about" },
-                {
-                  label: "Implementation Guides",
-                  href: "/resources/guides",
-                },
-                {
-                  label: "Case Workflows",
-                  href: "/resources/workflows",
-                },
-              ].map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group flex items-center justify-between text-sm text-gray-600 transition hover:text-green-600"
-                >
-                  {item.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Industries */}
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-gray-800">
-              Industries
-            </h4>
-
-            <div className="mt-6 space-y-3">
-              {[
-                {
-                  label: "Clinics",
-                  href: "/industries/clinics",
-                },
-                {
-                  label: "Hospitals",
-                  href: "/industries/hospitals",
-                },
-                {
-                  label: "Specialty Practices",
-                  href: "/industries/specialty-practices",
-                },
-              ].map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group flex items-center justify-between text-sm text-gray-600 transition hover:text-green-600"
-                >
-                  {item.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Legal & Healthcare */}
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-gray-800">
-              Legal & Healthcare
-            </h4>
-
-            <div className="mt-6 space-y-3">
-              {[
-                {
-                  label: "Terms of Service",
-                  href: "/terms-of-service",
-                },
-                {
-                  label: "Privacy Policy",
-                  href: "/privacy-policy",
-                },
-                {
-                  label: "AI Use Policy",
-                  href: "/ai-use-policy",
-                },
-                {
-                  label: "Healthcare Data & Privacy",
-                  href: "/healthcare-data-privacy",
-                },
-              ].map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group flex items-center justify-between text-sm text-gray-600 transition hover:text-green-600"
-                >
-                  {item.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
+          {columns.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <h2 className="font-[550]">{c.title}</h2>
+              <ul className="mt-2.5">
+                {c.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="flex min-h-10 items-center py-1.5 text-[0.9375rem] leading-snug text-quiet transition-colors duration-200 hover:text-ink">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-
-        {/* Bottom Footer */}
-
-        <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-gray-200 pt-8 text-sm text-gray-500 md:flex-row">
-
-          <p>
-            © {new Date().getFullYear()} Greek Root AI.
-            All Rights Reserved.
-          </p>
-
-          <Link
-            href="/#top"
-            className="group flex items-center gap-2 text-gray-600 transition hover:text-green-600"
-          >
-            Back to Top
-            <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-1" />
-          </Link>
-
+        <div className="mt-14 flex flex-col gap-2 border-t pt-6 text-sm text-quiet sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Greek Root AI. All rights reserved.</p>
+          <a href="#top" className="inline-flex min-h-11 items-center gap-2 font-[550] text-ink">
+            Back to top <ArrowUp aria-hidden className="size-4" />
+          </a>
         </div>
-
-      </div>
+      </Wrap>
     </footer>
-  );
+  )
 }

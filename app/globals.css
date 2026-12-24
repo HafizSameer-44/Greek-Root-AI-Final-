@@ -4,10 +4,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  Greek Root AI design system
+  White space, ink and one green. The green (#84E8A2, sampled from the logo) is a signal:
+  it marks work the system completes. Ink marks structure and decisions made by people.
+  One family, Hanken Grotesk, carries everything. Hierarchy comes from size, not decoration.
+*/
+@theme static {
+  --font-sans: var(--font-hanken), 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-hanken), 'Helvetica Neue', Arial, sans-serif;
+}
+
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-geist-sans), 'Geist Fallback';
-  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-quiet: var(--quiet);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -27,127 +40,377 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-media: 1.5rem;
 }
 
 :root {
+  --ink: #0a0a0a;
+  --brand: #84e8a2;
+  --surface: #f4f6f5;
+  --line: #e1e4e2;
+  --quiet: #555b57;
   --radius: 0.75rem;
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
 
-  /* =========================
-     Background & Text
-  ========================== */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.18 0 0);
-
-  /* =========================
-     Cards
-  ========================== */
-  --card: oklch(0.99 0 0);
-  --card-foreground: oklch(0.18 0 0);
-
-  /* =========================
-     Popovers
-  ========================== */
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0 0);
-
-  /* =========================
-     Primary (Green)
-  ========================== */
-  --primary: oklch(43.718% 0.12276 147.97);
-  --primary-foreground:oklch(0.18 0 0);
-
-  /* =========================
-     Secondary
-  ========================== */
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.18 0 0);
-
-  /* =========================
-     Muted
-  ========================== */
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.52 0 0);
-
-  /* =========================
-     Accent
-  ========================== */
-  --accent: oklch(0.95 0.02 145);
-  --accent-foreground: oklch(0.18 0 0);
-
-  /* =========================
-     Destructive
-  ========================== */
-  --destructive: oklch(0.62 0.22 25);
-  --destructive-foreground: oklch(1 0 0);
-
-  /* =========================
-     Borders & Inputs
-  ========================== */
-  --border: oklch(0.90 0 0);
-  --input: oklch(0.90 0 0);
-
-  /* =========================
-     Focus Ring
-  ========================== */
-  --ring: oklch(23.053% 0.07039 145.105);
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--quiet);
+  --accent: var(--brand);
+  --accent-foreground: var(--ink);
+  --destructive: var(--ink);
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--ink);
 }
+
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
-    @apply font-sans bg-background;
+    @apply bg-background font-sans;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-background text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--brand);
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-@layer utilities {
- .glass {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow:
-    0 10px 35px rgba(0, 0, 0, 0.08),
-    inset 0 1px rgba(255, 255, 255, 0.6);
-}
-.glow-text {
-  text-shadow: 0 0 18px rgba(46, 153, 85, 0.699);
-}
-.glow-border {
-  box-shadow:
-    0 0 0 1px rgba(22, 163, 74, 0.12),
-    0 12px 32px rgba(22, 163, 74, 0.08);
-}
-.text-gradient {
-  background: linear-gradient(90deg, #16a34a, #16a34a);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+@layer components {
+  /* Type scale */
+  .type-display {
+    font-size: clamp(2.75rem, 1.3rem + 5.4vw, 6rem);
+    font-weight: 500;
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+  }
+  .type-title {
+    font-size: clamp(2.5rem, 1.5rem + 3.9vw, 4.75rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+  }
+  .type-section {
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.375rem);
+    font-weight: 500;
+    line-height: 1.07;
+    letter-spacing: -0.036em;
+  }
+  .type-story {
+    font-size: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.024em;
+  }
+  .type-item {
+    font-size: 1.1875rem;
+    font-weight: 550;
+    line-height: 1.32;
+    letter-spacing: -0.014em;
+  }
+  .type-deck {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.5;
+    letter-spacing: -0.011em;
+    color: var(--quiet);
+  }
+  .type-body {
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    color: var(--quiet);
+  }
+  .on-ink .type-deck,
+  .on-ink .type-body {
+    color: #b9bfbb;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.625rem;
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    transition:
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease),
+      transform 0.3s var(--ease);
+  }
+  .btn:active {
+    transform: scale(0.975);
+  }
+  .btn-ink {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: #262a27;
+  }
+  .btn-line {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px #c9cecb;
+  }
+  .btn-line:hover {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .btn-brand {
+    background: var(--brand);
+    color: var(--ink);
+  }
+  .btn-brand:hover {
+    background: #a5f0bb;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* The arrow leaves on the right and returns from the left. */
+  .arrow {
+    display: inline-grid;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .arrow > * {
+    grid-area: 1 / 1;
+    transition: transform 0.45s var(--ease);
+  }
+  .arrow > :last-child {
+    transform: translateX(-110%);
+  }
+  :is(a, button):hover > .arrow > :first-child {
+    transform: translateX(110%);
+  }
+  :is(a, button):hover > .arrow > :last-child {
+    transform: none;
+  }
+
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 1px;
+    transition: background-size 0.45s var(--ease);
+  }
+  a:hover > .link-line,
+  .link-line:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    border: 1px solid #c4cac6;
+    border-radius: var(--radius-control);
+    background: #fff;
+    padding: 0.8rem 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--ink);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .field::placeholder {
+    color: #6d736f;
+  }
+  .field:hover {
+    border-color: #8b928e;
+  }
+  .field:focus {
+    outline: 0;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  /* Media frame with a slow zoom on hover */
+  .media {
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    background: var(--surface);
+  }
+  .media img {
+    transition: transform 1.2s var(--ease);
+  }
+  :is(a, article):hover > .media img {
+    transform: scale(1.035);
+  }
+
+  /* Interface panels */
+  .panel {
+    border-radius: var(--radius-card);
+    background: #fff;
+    color: var(--ink);
+    box-shadow:
+      0 0 0 1px rgb(10 10 10 / 0.06),
+      0 18px 40px -18px rgb(10 10 10 / 0.18);
+  }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-16px); }
-}
-.animate-float { animation: float 7s ease-in-out infinite; }
+/* Motion. Everything below is off for people who prefer reduced motion, and nothing is hidden without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-in {
+    animation: page-in 0.45s ease both;
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+  }
 
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-.animate-spin-slow { animation: spin-slow 50s linear infinite; }
+  @media (scripting: enabled) {
+    [data-reveal='out'] {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    [data-reveal] {
+      transition:
+        opacity 0.8s var(--ease) var(--delay, 0ms),
+        transform 0.9s var(--ease) var(--delay, 0ms);
+    }
+    /* Children of a panel resolve one after another once it is in view. */
+    [data-reveal='out'] .seq {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    [data-reveal] .seq {
+      transition:
+        opacity 0.5s var(--ease) calc(0.35s + var(--i, 0) * 0.14s),
+        transform 0.6s var(--ease) calc(0.35s + var(--i, 0) * 0.14s);
+    }
+    [data-reveal='out'] .grow {
+      transform: scaleX(0);
+    }
+    [data-reveal] .grow {
+      transform-origin: left;
+      transition: transform 1s var(--ease) calc(0.4s + var(--i, 0) * 0.12s);
+    }
+    [data-reveal='out'] .draw {
+      stroke-dashoffset: 1;
+    }
+    [data-reveal] .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.6s var(--ease) calc(0.3s + var(--i, 0) * 0.15s);
+    }
+    [data-reveal='out'] .draw {
+      stroke-dashoffset: 1;
+    }
+  }
 
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+  .pulse {
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .settle img {
+    animation: settle 1.6s var(--ease) both;
+  }
+  @keyframes settle {
+    from {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Images ease from slightly enlarged to true size as they are scrolled into view. */
+  @supports (animation-timeline: view()) {
+    .drift img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes drift {
+      from {
+        transform: scale(1.09);
+      }
+    }
+  }
+
+  .menu-in {
+    animation: menu-in 0.28s var(--ease) both;
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.4s var(--ease),
+      content-visibility 0.4s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  :root {
+    interpolate-size: allow-keywords;
+  }
 }
-.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
